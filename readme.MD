@@ -1,40 +1,35 @@
-# CodeBaaf (شناسه‌باف) v0.2.2
+# CodeBaaf (شناسه‌باف) v0.3.1
 
-**CodeBaaf** (شناسه‌باف) is a lightweight, modern, and open-source Python IDE built with PySide6. It is designed for speed, simplicity, and a beautiful coding experience. The name "CodeBaaf" comes from the Persian word "Baaf" (باف), meaning to weave—because here, you weave your code into reality.
+**CodeBaaf** (شناسه‌باف) is a modern, feature-rich, and open-source Python IDE built with PySide6. It is designed for speed, stability, and a beautiful coding experience. The name "CodeBaaf" comes from the Persian word "Baaf" (باف), meaning to weave—because here, you weave your code into reality.
 
 ---
 
 ## ✨ Features | رُخسارها
 
-### 🌟 Core Features (from v0.0 & v0.1)
-- 🎨 **Modern Dark/Light Theme**: Easy on the eyes for long coding sessions.
-- ⚡ **Syntax Highlighting & Auto-complete**: Write Python faster.
+### 🌟 Core Features (from v0.0 to v0.2)
+- 🎨 **7 Beautiful Themes**: Catppuccin, Dracula, Nord, Monokai, Solarized, GitHub, and Light.
+- ⚡ **Syntax Highlighting & Auto-complete**: Write Python faster with smart bracket matching.
 - 📂 **File Explorer**: Navigate your projects with a built-in sidebar.
 - 📝 **Multi-Tab Editing**: Open and manage multiple files at once.
 - ▶️ **Run Code Instantly**: Execute your code with `F5`.
 - 💻 **Integrated Terminal**: Real `cmd.exe` interaction with `input()` support.
 - 📐 **Auto-Indent & Indent Guides**: Beautiful vertical lines to keep your blocks organized.
 - 📄 **Multi-Format Support**: Write, save, and open `.py`, `.md`, and `.txt` files with ease.
-- 👁️ **Markdown Preview**: Live preview for your `.md` files (perfect for viewing READMEs).
-- ⚙️ **Standalone Executable**: Available as a `.zip` download for Windows.
+- 🎨 **Quick Open & Global Search**: Instantly jump to files (`Ctrl+P`) or search across your project (`Ctrl+Shift+F`).
+- 🧘 **Zen Mode (`F11`)**: Hide all menus and sidebars for absolute focus.
+- 🕒 **Recent Files & Auto-Save**: Never lose your work.
 
-### 🚀 New Features in v0.2.2
-- **🎨 7 Beautiful Themes:** Catppuccin, Dracula, Nord, Monokai, Solarized, GitHub, and Light. (Cycle with `Ctrl+Alt+T`).
-- **⚡ Quick Open (`Ctrl+P`):** Instantly jump to any file in your project.
-- **🔍 Global Search (`Ctrl+Shift+F`):** Search for a word across all files in your folder.
-- **💻 Run Selected Code (`Ctrl+R`):** Highlight a few lines and run only those in the Terminal.
-- **🧘 Zen Mode (`F11`):** Hide all menus and sidebars for absolute focus.
-- **⚙️ Font Selector:** Change the editor font to anything you like (e.g., Fira Code).
-- **📑 Tab Context Menu:** Right-click on tabs to Close, Close Others, or Close All.
-- **🕒 Recent Files:** Quickly access your last opened files from the File menu.
-- **📏 Go to Line (`Ctrl+G`):** Jump directly to a specific line number.
-- **↩️ Word Wrap (`Alt+Z`):** Toggle word wrapping for long lines.
-- **🎯 Bracket Pair Colorizer:** Matching parentheses are now color-coded for easier navigation.
-- **💾 Auto-Save:** Option to automatically save files every 10 minutes.
+### 🚀 New Features in v0.3.1
+- **🐍 Integrated Python REPL**: A powerful, built-in REPL tab that supports multi-line blocks (`if`, `for`, `def`, `class`), automatic indentation, and real-time execution. Includes `clear` and `reset` commands!
+- **⚡ Real-time Error Checking**: As you type, CodeBaaf analyzes your code in the background and highlights syntax and logical errors with a wavy underline—without ever freezing the UI.
+- **🗺️ Smart Symbol Outline**: A brand-new sidebar that intelligently maps out all classes and functions in your current file. Click any symbol to jump to it instantly. It even shows syntax errors!
+- **🖼️ Image Viewer Dock**: Double-click any image in the file explorer to view it in a sleek, customizable side dock. Supports `Ctrl+Wheel` zooming.
+- **📝 Markdown Preview Enhancements**: Toggle the Markdown preview with `Ctrl+Shift+V`. Now supports loading local images and centering them using HTML `<table>` tricks.
+- **🌪️ Unified Shortcuts & UI**: Standardized all shortcuts to work perfectly (even in Zen Mode), added proper styling for custom buttons, and ensured all panels adapt dynamically to all 7 themes.
 
 ---
 
-## 🚀 Getting Started (from Source) | آغازکار (از سرچشمه
+## 🚀 Getting Started (from Source) | آغازکار (از سرچشمه)
 
 ### Prerequisites | پیش‌نیازها
 - Python 3.8 or higher
@@ -61,11 +56,11 @@ To run the open-source version, clone the repository and run `codebaaf-opensourc
 
 ## 📥 Download the Executable | بارگیری پچین پساختی
 
-You can download the standalone `.exe` version directly from the **Releases** page. No Python installation is required. Simply extract the `.zip` file and run `CodeBaaf.exe`.
+You can download the standalone `.exe` version directly from the **Releases** page. No Python installation is required. Simply extract the `.zip` file and run `codebaaf.exe`.
 
-**[Click here to download CodeBaaf v0.2.2 for Windows](https://github.com/ostad-ai/CodeBaaf/releases/tag/v0.2.2)**
+**[Click here to download CodeBaaf v0.3.1 for Windows](https://github.com/ostad-ai/CodeBaaf/releases/tag/v0.3.1)**
 
-*(Note: The open-source version is `v0.0` and can be run from the source code. The `v0.2.2` release includes advanced features like File Explorer, Multi-Tab, Recent Files, Markdown preview, and Zen mode).*
+*(Note: The open-source version is `v0.0` and can be run from the source code. The `v0.3.1` release includes advanced features like the Python REPL, Real-time Error Checking, and the Symbol Outline).*
 
 ---
 
@@ -115,28 +110,43 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 <table>
 <tr>
 <td>
-<img src="./Media/ver-0-0.jpg" alt="A snapshot of the CodeBaaf, version 0.0" width="400">Figure 1. A snapshot of the CodeBaaf, version 0.0, dark mode.
+<img src="./Media/ver-0-0.jpg" alt="A snapshot of the CodeBaaf, version 0.0" width="400">Figure 1. A snapshot of CodeBaaf v0.0, dark mode.
 </td>
 <td>
-<img src="./Media/ver-0-0-a.jpg" alt="A snapshot of the CodeBaaf, version 0.0" width="400">Figure 2. A snapshot of the CodeBaaf, version 0.0, light mode.
-</td>
-</tr>
-<tr>
-<td>
-<img src="./Media/ver-0-1.jpg" alt="A snapshot of the CodeBaaf, version 0.1" width="400">Figure 3. A snapshot of the CodeBaaf, version 0.1, dark mode.
-</td>
-<td>
-<img src="./Media/ver-0-1-a.jpg" alt="A snapshot of the CodeBaaf, version 0.1" width="400">Figure 4. A snapshot of the CodeBaaf, version 0.1, light mode.
+<img src="./Media/ver-0-0-a.jpg" alt="A snapshot of the CodeBaaf, version 0.0" width="400">Figure 2. A snapshot of CodeBaaf v0.0, light mode.
 </td>
 </tr>
 <tr>
 <td>
-<img src="./Media/ver-0-2.jpg" alt="A snapshot of the CodeBaaf, version 0.2.1" width="400">Figure 5. A snapshot of the CodeBaaf, version 0.2.1, Github Dark mode.
+<img src="./Media/ver-0-1.jpg" alt="A snapshot of the CodeBaaf, version 0.1" width="400">Figure 3. A snapshot of CodeBaaf v0.1, dark mode.
 </td>
 <td>
-<img src="./Media/ver-0-2-a.jpg" alt="A snapshot of the CodeBaaf, version 0.2.1" width="400">Figure 6. A snapshot of the CodeBaaf, version 0.2.1, Zen mode.
+<img src="./Media/ver-0-1-a.jpg" alt="A snapshot of the CodeBaaf, version 0.1" width="400">Figure 4. A snapshot of CodeBaaf v0.1, light mode.
+</td>
+</tr>
+<tr>
+<td>
+<img src="./Media/ver-0-2.jpg" alt="A snapshot of the CodeBaaf, version 0.2.1" width="400">Figure 5. A snapshot of CodeBaaf v0.2.1, Github Dark mode.
+</td>
+<td>
+<img src="./Media/ver-0-2-a.jpg" alt="A snapshot of the CodeBaaf, version 0.2.1" width="400">Figure 6. A snapshot of CodeBaaf v0.2.1, Zen mode.
+</td>
+</tr>
+<!-- figures of V0.3 -->
+<tr>
+<td>
+<img src="./Media/ver-0-3.jpg" alt="A snapshot of the CodeBaaf, version 0.3.1" width="400">Figure 7. CodeBaaf v0.3.1, featuring the new Symbol Outline and Python REPL.
+</td>
+<td>
+<img src="./Media/ver-0-3-a.jpg" alt="A snapshot of the CodeBaaf, version 0.3.1" width="400">Figure 8. CodeBaaf v0.3.1, Image Viewer Dock.
 </td>
 </tr>
 </table>
+
+---
+
+<p align="center">
+  <i>Developed by Hamed Shah-Hosseini, under A star.</i> ✨
+</p>
 
 ---
