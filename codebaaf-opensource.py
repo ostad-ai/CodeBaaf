@@ -1,4 +1,4 @@
-#--- updated Nov. 10, 2026 ---
+#--- updated Dec. 9, 2026 ---
 
 import sys
 import os
@@ -212,12 +212,14 @@ class FindReplaceDialog(QDialog):
         find_layout = QHBoxLayout()
         find_layout.addWidget(QLabel("Find:"))
         self.find_input = QLineEdit()
+        self.find_input.returnPressed.connect(lambda: self.find_text(forward=True)) # FIX: Enter kaar kone
         find_layout.addWidget(self.find_input)
         layout.addLayout(find_layout)
 
         replace_layout = QHBoxLayout()
         replace_layout.addWidget(QLabel("Replace:"))
         self.replace_input = QLineEdit()
+        self.replace_input.returnPressed.connect(self.replace_text) # FIX: Enter kaar kone
         replace_layout.addWidget(self.replace_input)
         layout.addLayout(replace_layout)
 
@@ -256,6 +258,7 @@ class FindReplaceDialog(QDialog):
         found = self.editor.find(text, flags)
         
         if not found:
+            # Wrap around
             cursor = self.editor.textCursor()
             if forward:
                 cursor.movePosition(QTextCursor.Start)
@@ -272,14 +275,19 @@ class FindReplaceDialog(QDialog):
 
     def count_matches(self, text):
         doc_text = self.editor.toPlainText()
-        count = doc_text.count(text)
+        import re
+        # FIX: Shomaaresh-e case-insensitive
+        count = len(re.findall(re.escape(text), doc_text, re.IGNORECASE))
         self.status_label.setText(f"{count} matches found")
         self.status_label.setStyleSheet("color: #40a02b;")
 
     def replace_text(self):
         cursor = self.editor.textCursor()
-        if cursor.hasSelection() and cursor.selectedText() == self.find_input.text():
+        # FIX: Check kardan-e case-insensitive va estefade az edit block baraye undo
+        if cursor.hasSelection() and cursor.selectedText().lower() == self.find_input.text().lower():
+            cursor.beginEditBlock()
             cursor.insertText(self.replace_input.text())
+            cursor.endEditBlock()
             self.editor.setTextCursor(cursor)
         self.find_text(forward=True)
 
@@ -289,13 +297,26 @@ class FindReplaceDialog(QDialog):
         if not find_text:
             return
 
-        content = self.editor.toPlainText()
-        new_content = content.replace(find_text, replace_text)
-        count = content.count(find_text)
-
-        self.editor.setPlainText(new_content)
+        cursor = self.editor.textCursor()
+        cursor.beginEditBlock() # FIX: Ghelaab kardan-e hame-ye taghirat baraye Undo
+        
+        cursor.movePosition(QTextCursor.Start)
+        self.editor.setTextCursor(cursor)
+        
+        count = 0
+        flags = QTextDocument.FindFlags() # Pishfarz case-insensitive hast
+        
+        # FIX: Estefade az find-e khode Qt (na setPlainText)
+        while self.editor.find(find_text, flags):
+            c = self.editor.textCursor()
+            c.insertText(replace_text)
+            count += 1
+            
+        cursor.endEditBlock() # Payan-e block
+        
         self.status_label.setText(f"Replaced {count} matches")
         self.status_label.setStyleSheet("color: #40a02b;")
+
 
 
 # ==========================================
